@@ -1,0 +1,10 @@
+PROJECT_NAME     = "Sistema de gestión de matrículas"
+OUTPUT_DIRECTORY = build/doc
+INPUT            = include src
+FILE_PATTERNS    = *.h *.cpp
+RECURSIVE        = NO
+EXTRACT_ALL      = YES
+EXTRACT_PRIVATE  = YES
+GENERATE_LATEX   = NO
+OUTPUT_LANGUAGE  = Spanish
+INPUT_ENCODING   = UTF-8

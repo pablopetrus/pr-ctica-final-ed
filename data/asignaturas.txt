@@ -1,0 +1,10 @@
+AL;Algebra Lineal;6
+BD;Bases de Datos;6
+EC;Estructura de Computadores;6
+ED;Estructuras de Datos;6
+FS;Fundamentos de Software;6
+IA;Inteligencia Artificial;6
+MP;Metodologia de la Programacion;6
+PDOO;Programacion y Diseno Orientado a Objetos;6
+SCD;Sistemas Concurrentes y Distribuidos;6
+SO;Sistemas Operativos;6
