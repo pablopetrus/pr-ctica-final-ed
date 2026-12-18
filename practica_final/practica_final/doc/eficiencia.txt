@@ -1,0 +1,122 @@
+ANÁLISIS DE EFICIENCIA
+======================
+
+std::set y std::map se implementan con árboles binarios de búsqueda
+equilibrados, por lo que garantizan un número logarítmico de comparaciones.
+
+
+1. INSERCIÓN Y BÚSQUEDA EN set Y map
+
+  - Buscar, insertar o borrar en un std::set con n elementos: O(log n)
+    comparaciones.
+  - Buscar, insertar o borrar en un std::map con n claves: O(log n)
+    comparaciones.
+  - Recorrer entero un contenedor ordenado: O(n).
+
+  Si la clave es std::string, cada comparación cuesta hasta O(longitud de la
+  cadena), así que no hay que confundir número de comparaciones con coste
+  total.
+
+
+2. CLASES Estudiante Y Asignatura
+
+  Siendo n el número de asignaturas en las que está matriculado el
+  estudiante:
+
+  - Asignatura::operator< es O(longitud del código).
+  - Estudiante::operator< es O(1).
+  - anadirAsignatura(codigo) es O(log n).
+  - quitarAsignatura(codigo) es O(log n).
+  - getAsignaturas() es O(1), porque devuelve una referencia const.
+  - Estudiante::mostrar() es O(n).
+
+
+3. OPERACIONES DE SistemaMatriculas
+
+  Notación: E es el número de estudiantes, A el número de asignaturas, m los
+  alumnos de una asignatura y k las asignaturas de un estudiante.
+
+  - altaEstudiante: O(log E). Es una inserción en map<int, Estudiante>.
+  - existeEstudiante: O(log E). Es un find en estudiantes.
+  - bajaEstudiante: O(log E + A·log m). Se borra del map y se quita su ID
+    del set de cada asignatura.
+  - crearAsignatura: O(log A). Un find en matriculas y una inserción en el
+    set y otra en el map.
+  - existeAsignatura: O(log A). Es un find en matriculas.
+  - eliminarAsignatura: O(log A + m·(log E + log k)). Se borra del set y del
+    map, y se quita el código a cada uno de sus m alumnos.
+  - matricular: O(log E + log A + log m + log k). Dos find y una inserción
+    en cada uno de los dos set.
+  - desmatricular: O(log E + log A + log m + log k). Igual que matricular,
+    pero con erase.
+  - listarEstudiantes: O(E·k). Recorre el map en orden y cada mostrar()
+    imprime las k asignaturas del estudiante.
+  - listarAsignaturas: O(A). Recorre el set en orden.
+  - asignaturasDeEstudiante: O(log E + k·log A). Busca al estudiante y cada
+    una de sus k asignaturas en el set.
+  - estudiantesPorAsignatura: O(log A + m·log E). Busca la asignatura y cada
+    uno de sus m alumnos en el map.
+  - cargarFicheros: O(L·log N). Cada una de las L líneas hace una de las
+    operaciones logarítmicas anteriores.
+
+  Las claves de tipo string (los códigos de asignatura) añaden el coste de
+  comparar cadenas, que es pequeño porque los códigos son cortos.
+
+
+4. ESCALABILIDAD
+
+  Casi todas las operaciones del sistema son logarítmicas, así que su coste
+  crece muy despacio con el tamaño de los datos. Un árbol equilibrado con n
+  elementos tiene una altura de unos log2(n) niveles. Por ejemplo, para
+  buscar un estudiante:
+
+  - Con 1.000 estudiantes, el map necesita unas 10 comparaciones y un
+    vector sin ordenar hasta 1.000 en el peor caso.
+  - Con 100.000 estudiantes, unas 17 con el map y hasta 100.000 con el
+    vector.
+  - Con 1.000.000 de estudiantes, unas 20 con el map y hasta 1.000.000 con
+    el vector.
+
+  Es decir, multiplicar por 1.000 el número de estudiantes solo duplica las
+  comparaciones de cada búsqueda, mientras que con un vector crecerían en la
+  misma proporción que los datos. Esto se aplica a dar de alta, matricular,
+  desmatricular y comprobar si algo existe, que son las operaciones más
+  frecuentes.
+
+  Además:
+
+  - Evitar duplicados no cuesta nada extra: set y map rechazan una clave
+    repetida durante la propia inserción, en O(log n). Con un vector habría
+    que recorrerlo entero antes de cada inserción.
+  - Los listados ordenados son O(n): como los contenedores ya están
+    ordenados, no hace falta ordenar (O(n log n)) cada vez que se lista.
+  - El índice inverso (el set<string> de cada Estudiante) ocupa memoria
+    extra proporcional al número de matrículas, pero permite consultar las
+    asignaturas de un alumno en O(log E + k·log A) sin recorrer todas las
+    asignaturas.
+  - La operación que peor escala es bajaEstudiante, O(log E + A·log m),
+    porque recorre todas las asignaturas para borrar el ID. Como el número
+    de asignaturas A es pequeño comparado con el de estudiantes, en la
+    práctica no es un problema. Se podría mejorar recorriendo solo las k
+    asignaturas del propio estudiante, que ya están en su set.
+
+
+5. MÓDULO ESTADISTICAS
+
+  Además de la notación anterior, M es el número total de matrículas (el
+  tamaño de datos), S el número de estudiantes sin matrícula y n el número
+  de asignaturas que se piden en el top.
+
+  - Constructor: O(E·A·log m). Para cada estudiante recorre todas las
+    asignaturas y busca su ID en el set de cada una.
+  - rankingAsignaturas: O(M·log A). Cuenta en un map las veces que aparece
+    cada asignatura en datos y mete cada asignatura en la priority_queue,
+    que inserta en O(log A).
+  - topAsignaturas: O(M·log A + n·log A). Calcula el ranking y saca los n
+    primeros de la cola, cada uno en O(log A).
+  - mediaAsignaturasPorEstudiante: O(M·log E). Inserta en un set el ID de
+    cada matrícula para contar los estudiantes distintos.
+  - estudiantesSinMatricula: O(S). Devuelve una copia del vector.
+  - asignaturasEnComun: O(M·log k). Un solo recorrido de datos, guardando
+    en un set las asignaturas del primer estudiante y buscando en él las
+    del segundo.

@@ -1,0 +1,130 @@
+CASOS DE PRUEBA
+===============
+
+Para cada caso se indica qué se prueba, cómo se hace, qué debería pasar y
+qué ha pasado al probarlo.
+
+
+Caso 1. Matrícula duplicada
+  Pasos: matricular(1, "ED") dos veces.
+  Esperado: la primera devuelve true y la segunda false; solo queda una
+  matrícula.
+  Obtenido: correcto. En una ejecución nueva, matricular al estudiante 1 en ED,
+  en la que ya estaba matriculado según matriculas.txt, muestra "Error: el
+  estudiante o la asignatura no existen, o ya estaba matriculado.".
+
+Caso 2. Baja de un estudiante con matrículas activas
+  Pasos: matricular al alumno 1 en ED y darlo de baja.
+  Esperado: no aparece en los estudiantes ni en la lista de ED.
+  Obtenido: correcto. Se dio de baja al estudiante 1, que estaba matriculado
+  en AL, BD y ED. El menú muestra "Estudiante dado de baja correctamente."
+  y, al consultar después la opción 10 con ED, la lista empieza por el 2 y
+  ya no aparece el 1.
+
+Caso 3. Consultar un estudiante inexistente
+  Pasos: asignaturasDeEstudiante(999).
+  Esperado: devuelve false, sin crear el estudiante.
+  Obtenido: correcto. La opción 9 con el ID 999 muestra "Error: no existe
+  ningun estudiante con ese ID." y no se muestra ningún listado.
+
+Caso 4. Consultar una asignatura inexistente
+  Pasos: estudiantesPorAsignatura("XX").
+  Esperado: devuelve false, sin crear la asignatura.
+  Obtenido: correcto. Con la opción 10 y el código PDOO (eliminado antes, en el
+  caso 7) el menú muestra "Error: no existe ninguna asignatura con ese
+  codigo." y no se muestra ningún listado.
+
+Caso 5. Alta con ID repetido
+  Pasos: altaEstudiante(1, ...) dos veces.
+  Esperado: la segunda devuelve false.
+  Obtenido: correcto. Al dar de alta el ID 1, que ya existía en los datos, el
+  menú muestra "Error: ya existe un estudiante con ese ID.".
+
+Caso 6. Asignatura duplicada
+  Pasos: crear ED dos veces con distinto nombre.
+  Esperado: la segunda devuelve false.
+  Obtenido: correcto. Al crear PDOO, que ya existía, con otro nombre
+  ("Programacion y Diseño orientado a Objetos"), el menú muestra "Error: ya
+  existe una asignatura con ese codigo.".
+
+Caso 7. Eliminar una asignatura con alumnos
+  Pasos: eliminarAsignatura("ED").
+  Esperado: desaparece del catálogo y de cada estudiante.
+  Obtenido: correcto. Se eliminó PDOO, que tenía matriculados a los alumnos 3,
+  8, 15, 23 y 29. El listado de asignaturas pasa a tener 9 y ya no aparece
+  PDOO, y en el listado de estudiantes ninguno de esos cinco alumnos la
+  tiene (por ejemplo, el 3 solo tiene MP y el 8 solo FS).
+
+Caso 8. Listado ordenado
+  Pasos: dar de alta los IDs 2 y 1 y listar.
+  Esperado: salen en orden 1, 2.
+  Obtenido: correcto, probado con los datos cargados de los ficheros: la
+  opción 7 lista los 30 estudiantes en orden del 1 al 30, y la opción 8
+  lista las asignaturas ordenadas por código (AL, BD, EC, ED...).
+
+Caso 9. Entrada inválida en el menú
+  Pasos: escribir abc o una opción fuera de rango.
+  Esperado: vuelve a pedir el dato sin bloquearse.
+  Obtenido: correcto. Al escribir abc como opción, el menú muestra "Error:
+  debes introducir un numero." y vuelve a pedirla; al escribir 15 muestra
+  "Opción no válida, elige un número del 0 al 10." y vuelve al menú.
+
+Caso 10. Carga de los ficheros de data/
+  Pasos: arrancar el programa.
+  Esperado: 30 estudiantes, 10 asignaturas y matrículas coherentes.
+  Obtenido: correcto. Al arrancar no sale ningún aviso de error; el listado
+  muestra 30 estudiantes, había 10 asignaturas (9 tras eliminar PDOO) y
+  las asignaturas de cada estudiante coinciden con matriculas.txt (por
+  ejemplo, el 1 tiene AL, BD y ED).
+
+Caso 11. Matricular y desmatricular a un estudiante
+  Pasos: matricular al estudiante 1 en SCD y después desmatricularlo.
+  Esperado: las dos operaciones son correctas y al final el estudiante 1 no
+  aparece en SCD.
+  Obtenido: correcto. El menú muestra "Estudiante matriculado
+  correctamente." y luego "Estudiante desmatriculado correctamente.". En
+  el listado el 1 tiene AL, BD y ED, y la opción 10 con SCD muestra a los
+  alumnos 6, 12, 19, 24 y 30, sin el 1.
+
+Caso 12. Alta y baja de un estudiante nuevo
+  Pasos: dar de alta el ID 100 y después darlo de baja.
+  Esperado: las dos operaciones son correctas y el 100 no aparece en el
+  listado.
+  Obtenido: correcto. El menú muestra "Estudiante dado de alta
+  correctamente." y luego "Estudiante dado de baja correctamente.", y el
+  listado de estudiantes sigue teniendo 30, sin el 100.
+
+
+Caso 13. Ranking de asignaturas
+  Pasos: opción 11.
+  Esperado: todas las asignaturas, de más a menos alumnos.
+  Obtenido: correcto. Muestra las 10 asignaturas: ED con 13 alumnos, BD
+  con 7, SO e IA con 6, SCD, PDOO, FS, EC y AL con 5, y MP con 4.
+
+Caso 14. Top n asignaturas
+  Pasos: opción 12 con n = 3, y después con n = 0.
+  Esperado: con 3, las tres asignaturas con más alumnos; con 0, ninguna.
+  Obtenido: correcto. Con 3 muestra ED (13), BD (7) y SO (6). Con 0
+  muestra "No hay asignaturas que mostrar.".
+
+Caso 15. Media de asignaturas por estudiante
+  Pasos: opción 13.
+  Esperado: 61 matrículas entre 30 estudiantes, unas 2,03.
+  Obtenido: correcto. Muestra "Media de asignaturas por estudiante:
+  2.03333".
+
+Caso 16. Estudiantes sin matrícula
+  Pasos: opción 14.
+  Esperado: con los datos de data/ todos los estudiantes tienen alguna
+  matrícula, así que la lista debe salir vacía.
+  Obtenido: correcto. Muestra "Todos los estudiantes tienen al menos una
+  matricula.".
+
+Caso 17. Asignaturas en común
+  Pasos: opción 15 con los IDs 1 y 2, después con 1 y 3, y después con 1
+  y 1.
+  Esperado: 1 y 2 comparten ED; 1 y 3 no comparten ninguna; con dos IDs
+  iguales debe dar error.
+  Obtenido: correcto. Con 1 y 2 muestra ED; con 1 y 3 muestra "No tienen
+  ninguna asignatura en comun."; con 1 y 1 muestra "Error: los dos IDs
+  deben ser distintos.".
